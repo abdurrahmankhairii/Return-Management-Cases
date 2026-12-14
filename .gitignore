@@ -1,0 +1,88 @@
+# Dependencies
+node_modules/
+*/node_modules/
+.pnp
+.pnp.js
+
+# Python Virtual Environments & Caches
+__pycache__/
+*/__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+*/.venv/
+*/venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Build & Production Outputs
+.next/
+*/.next/
+dist/
+build/
+*/dist/
+*/build/
+out/
+*/out/
+
+# Environment Variables
+.env
+.env.*
+!.env.example
+*/.env
+*/.env.*
+!*/.env.example
+
+# Local Uploaded Files
+uploads/*
+*/uploads/*
+public/uploads/*
+!uploads/.gitkeep
+
+# SQL Dumps, Local Databases & Docker Volumes
+*.sql
+*.db
+*.sqlite
+*.sqlite3
+postgres_data/
+
+# Agent Skills & Internal Agentic Governance
+.agent/
+.agents/
+AGENTS.md
+
+# Office Lock Files, Temp Files & Internal Build/Preview Scripts
+~$*
+*.tmp
+docs/deck-build/
+docs/prd-build/
+docs/Deck Previews/
+
+# Private Case Prompt & Personal Interview Prep Notes
+BPT Case Study for Hiring - Return Management Cases.pdf
+Company X 10 Minute Presentation and Demo Script.md
+Company X System Logic and Case Study Explanation Guide.md
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Testing & Coverage
+coverage/
+*/coverage/
+*.lcov
+.nyc_output
+
+# IDE & OS Files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
