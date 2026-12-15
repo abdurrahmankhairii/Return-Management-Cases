@@ -7,9 +7,9 @@ Working AI and workflow automation prototype built for the **Return Management T
 ## Core Capabilities
 
 * **Return Operations Queue:** Sorts active tickets by remaining 72 hour SLA countdown, supports search and filtering across channel, triage tier, and status, and allows live custom return case intake with evidence photo upload.
-* **AI Triage and Decision Review:** Combines deterministic policy guardrails (parcel weight checks, shelf life limits, SKU conflict detection, transit insurance flags) with a Multimodal Transformer (`gemini-2.5-flash` or `gpt-4o-mini`) and automatic local policy engine support. Condenses scattered logs into one brief and scores all 5 Return Team decision questions with specialist override governance.
+* **Case Analysis and Decision:** Combines deterministic policy guardrails (parcel weight checks, shelf life limits, SKU conflict detection, transit insurance flags) with an optional Multimodal Transformer (`gemini-2.5-flash` or `gpt-4o-mini`) and built in `Policy v2.4` execution. Condenses scattered logs into one brief and scores all 5 Return Team decision questions with specialist override governance.
 * **Recovery and Claim Operations:** Automates post decision routing across Warehouse Disposition, Logistics and Insurance Claims, Marketplace Seller Disputes (24 hour response timer with auto debit enforcement), and Finance Actions, paired with proactive four milestone customer updates.
-* **Operations Analytics and Capacity Forecast:** Interactive volume simulator comparing As Is manual load (195 hrs/day at 390 cases) against transformed automated load (78 hrs/day) inside an 18 specialist ceiling (117 hrs/day), alongside explicit baseline facts and modeled assumptions.
+* **Operations Analytics and Capacity Forecast:** Interactive volume simulator comparing As Is manual load (195 hrs/day at 390 cases) against transformed automated load (78 hrs/day) inside an 18 specialist ceiling (117 hrs/day), paired with an 8 action interactive chart toolbar (Bar, Stacked, and Line switching, Data Table and CSV export, value labels, Full View modal, and 2x HiDPI watermarked PNG downloads).
 
 ## Included Case Scenarios (Seeded Automatically)
 
@@ -45,6 +45,14 @@ docker compose up -d backend
 * `docs/PRD Diagrams/`: 14 high resolution system architecture, feature flow, and database ERD diagrams.
 * `docs/Deck Screenshots/`: Live portal captures across all four operational views.
 * `DESIGN.md` and `IMPLEMENTATION_PLAN.md`: Visual design system tokens and phased build blueprint.
+
+## Engineering Methodology and AI Collaboration
+
+Abdurrahman Khairi acted as Lead Business Process Transformation Architect, Product Designer, and Systems Engineer on this project. I analyzed the Company X return management case study from first principles, diagnosed the post investigation process leakage across Excel, email, and WhatsApp, designed the three tier triage framework and five question decision playbook across Cases A through D, modeled the team capacity and SLA assumptions, architected the three container Docker stack (PostgreSQL 16, FastAPI, and Next.js 15), directed every UI and visual iteration (including the enterprise internal tool layout, custom transparent brand icon, and interactive chart toolbar), verified live edge cases directly in the browser, and made every final product and shipping decision.
+
+To deliver high velocity within a tight hiring case timeline without sacrificing business rigor or software quality, I worked transparently in partnership with an AI coding agent (**Antigravity**). I piloted the architecture, concepts, specifications, and review cycles while using the agent as a technical collaborator to draft FastAPI, SQLAlchemy, and Next.js implementation code against my specs, build Playwright browser QA and screenshot pipelines, wire client side HiDPI chart PNG export and icon extraction utilities, and track down Docker caching, font loading, and CSS layout edge cases. At runtime, the prototype also supports optional Multimodal Transformer models (`gemini-2.5-flash` or `gpt-4o-mini`) behind deterministic policy checks.
+
+AI did not replace business or engineering judgment. Every architectural and operational trade off was evaluated and decided by me. That includes running deterministic `Policy v2.4` rule checks ahead of optional cloud LLM calls so operations never stall offline, preserving human specialist override governance before post resolution tasks fire, strictly separating verified case facts from explicit modeled assumptions, mapping the open prototype transparently to an optional Microsoft Power Platform enterprise rollout, and documenting honest prototype boundaries rather than overclaiming unbuilt integrations.
 
 ---
 
