@@ -58,7 +58,9 @@ AGENTS.md
 *.tmp
 docs/deck-build/
 docs/prd-build/
+docs/manual-build/
 docs/Deck Previews/
+favicon.jpeg
 
 # Private Case Prompt & Personal Interview Prep Notes
 BPT Case Study for Hiring - Return Management Cases.pdf
