@@ -4,12 +4,10 @@ import { useCallback, useEffect, useState } from "react";
 import {
   BarChart3,
   CheckCircle2,
-  Cpu,
-  Layers,
+  ClipboardList,
+  FileSearch,
   ListChecks,
   RotateCcw,
-  Sparkles,
-  Workflow,
   X,
 } from "lucide-react";
 import {
@@ -55,17 +53,20 @@ export default function ReturnWorkbench() {
     return () => clearTimeout(timer);
   }, [toast]);
 
-  const loadSelectedCase = useCallback(async (id: number) => {
-    setLoadingCase(true);
-    try {
-      const detail = await api.getCase(id);
-      setSelectedCase(detail);
-    } catch (err) {
-      showToast(err instanceof Error ? err.message : "Could not load case details.");
-    } finally {
-      setLoadingCase(false);
-    }
-  }, [showToast]);
+  const loadSelectedCase = useCallback(
+    async (id: number) => {
+      setLoadingCase(true);
+      try {
+        const detail = await api.getCase(id);
+        setSelectedCase(detail);
+      } catch (err) {
+        showToast(err instanceof Error ? err.message : "Could not load case details.");
+      } finally {
+        setLoadingCase(false);
+      }
+    },
+    [showToast]
+  );
 
   const refreshAll = useCallback(
     async (overrideVolume?: number) => {
@@ -146,53 +147,40 @@ export default function ReturnWorkbench() {
 
   const navItems: Array<{ id: TabId; label: string; icon: typeof ListChecks; badge?: number }> = [
     { id: "queue", label: "Return Queue", icon: ListChecks, badge: cases.length },
-    { id: "investigation", label: "Case Review", icon: Sparkles },
-    { id: "recovery", label: "Recovery Hub", icon: Workflow, badge: tasks.length },
+    { id: "investigation", label: "Case Review", icon: FileSearch },
+    { id: "recovery", label: "Recovery Hub", icon: ClipboardList, badge: tasks.length },
     { id: "impact", label: "Operations Analytics", icon: BarChart3 },
   ];
 
   return (
-    <div className="flex min-h-screen flex-col bg-[#F8FAFC] text-[#0F172A]">
-      <header className="sticky top-0 z-30 border-b border-[#E2E8F0] bg-white/95 backdrop-blur">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6">
-          <div className="flex min-h-[64px] flex-wrap items-center justify-between gap-3 py-2.5">
-            <div className="flex items-center gap-3">
-              <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#0095DA] text-white shadow-sm">
-                <Layers className="h-5 w-5" />
-              </div>
-              <div>
-                <div className="flex items-center gap-2">
-                  <span className="text-sm font-bold tracking-tight text-[#0F172A] sm:text-base">
-                    Company X Return Operations
-                  </span>
-                  <span className="hidden rounded-full border border-[#BAE6FD] bg-[#EBF7FD] px-2.5 py-0.5 text-[11px] font-semibold text-[#007AB8] md:inline-flex">
-                    Evaluation Prototype | {"\u00a9"} 2026 Abdurrahman Khairi
-                  </span>
-                </div>
-                <p className="text-[11px] text-[#64748B]">
-                  Return Investigation, Claims, and Recovery Portal
-                </p>
+    <div className="flex min-h-screen flex-col bg-[#F4F5F7] text-[#0F172A]">
+      <header className="sticky top-0 z-30 border-b border-[#E2E8F0] bg-white">
+        <div className="mx-auto max-w-[1360px] px-4 sm:px-6">
+          <div className="flex h-12 items-center justify-between gap-3">
+            <div className="flex items-center gap-2.5 min-w-0">
+              <img
+                src="/logo-icon.png"
+                alt="Company X Return Operations"
+                width={28}
+                height={28}
+                className="h-7 w-7 shrink-0 object-contain"
+              />
+              <div className="flex items-baseline gap-2.5 truncate">
+                <span className="text-sm font-semibold tracking-tight text-[#0F172A]">
+                  Company X Return Operations
+                </span>
+                <span className="hidden text-xs text-[#64748B] md:inline">
+                  Internal Operations · {"\u00a9"} 2026 Abdurrahman Khairi
+                </span>
               </div>
             </div>
 
-            <div className="flex flex-wrap items-center gap-2">
-              <span
-                title={health?.model_name || "Return Policy Engine"}
-                className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-semibold ${
-                  health?.ai_mode === "live"
-                    ? "border-[#A7F3D0] bg-[#ECFDF5] text-[#047857]"
-                    : "border-[#BAE6FD] bg-[#EBF7FD] text-[#0369A1]"
-                }`}
-              >
-                <Cpu className="h-3.5 w-3.5" />
-                {health?.ai_mode === "live" ? "AI Co Pilot Live" : "AI Co Pilot Active"}
-              </span>
-
+            <div className="flex items-center gap-2">
               <button
                 type="button"
                 onClick={handleResetDemo}
                 disabled={resetting}
-                className="inline-flex items-center gap-1.5 rounded-lg border border-[#CBD5E1] bg-white px-3 py-1.5 text-xs font-semibold text-[#334155] transition hover:border-[#0095DA] hover:bg-[#EBF7FD] hover:text-[#007AB8] disabled:opacity-60"
+                className="inline-flex items-center gap-1.5 rounded-md border border-[#E2E8F0] bg-white px-2.5 py-1 text-xs font-medium text-[#475569] transition hover:border-[#CBD5E1] hover:bg-[#F8FAFC] hover:text-[#0F172A] disabled:opacity-60"
               >
                 <RotateCcw className={`h-3.5 w-3.5 ${resetting ? "animate-spin" : ""}`} />
                 Reset Queue
@@ -209,17 +197,17 @@ export default function ReturnWorkbench() {
                   key={item.id}
                   type="button"
                   onClick={() => setActiveTab(item.id)}
-                  className={`inline-flex items-center gap-2 whitespace-nowrap border-b-2 px-4 py-3 text-sm font-semibold transition ${
+                  className={`inline-flex items-center gap-1.5 whitespace-nowrap border-b-2 px-3 py-2 text-xs font-semibold transition ${
                     active
                       ? "border-[#0095DA] text-[#007AB8]"
-                      : "border-transparent text-[#475569] hover:border-[#BAE6FD] hover:text-[#0F172A]"
+                      : "border-transparent text-[#475569] hover:border-[#CBD5E1] hover:text-[#0F172A]"
                   }`}
                 >
-                  <Icon className="h-4 w-4" />
+                  <Icon className="h-3.5 w-3.5" />
                   {item.label}
                   {typeof item.badge === "number" && (
                     <span
-                      className={`rounded-full px-2 py-0.5 text-[11px] font-bold tabular-nums ${
+                      className={`ml-0.5 rounded-sm px-1.5 py-0.5 text-[11px] font-medium tabular-nums ${
                         active
                           ? "bg-[#EBF7FD] text-[#007AB8]"
                           : "bg-[#F1F5F9] text-[#475569]"
@@ -236,25 +224,25 @@ export default function ReturnWorkbench() {
       </header>
 
       {toast && (
-        <div className="mx-auto mt-4 w-full max-w-7xl px-4 sm:px-6">
-          <div className="flex items-center justify-between gap-3 rounded-xl border border-[#BAE6FD] bg-[#EBF7FD] px-4 py-3 text-sm font-medium text-[#0369A1] shadow-sm">
+        <div className="mx-auto mt-3 w-full max-w-[1360px] px-4 sm:px-6">
+          <div className="flex items-center justify-between gap-3 rounded-md border border-[#BAE6FD] bg-[#EBF7FD] px-3.5 py-2 text-xs font-medium text-[#0369A1]">
             <div className="flex items-center gap-2">
-              <CheckCircle2 className="h-4 w-4 shrink-0 text-[#007AB8]" />
+              <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-[#007AB8]" />
               <span>{toast}</span>
             </div>
             <button
               type="button"
               aria-label="Dismiss notification"
               onClick={() => setToast(null)}
-              className="rounded p-1 hover:bg-[#D5EFFB]"
+              className="rounded-sm p-0.5 hover:bg-[#D5EFFB]"
             >
-              <X className="h-4 w-4" />
+              <X className="h-3.5 w-3.5" />
             </button>
           </div>
         </div>
       )}
 
-      <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-6 sm:px-6">
+      <main className="mx-auto w-full max-w-[1360px] flex-1 px-4 py-4 sm:px-6">
         {activeTab === "queue" && (
           <ReturnQueueView
             cases={cases}
@@ -300,9 +288,18 @@ export default function ReturnWorkbench() {
       </main>
 
       <footer className="border-t border-[#E2E8F0] bg-white">
-        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-2 px-4 py-3.5 text-center text-xs text-[#64748B] sm:flex-row sm:px-6 sm:text-left">
-          <span className="font-medium text-[#475569]">{WATERMARK_TEXT}</span>
-          <span>Company X Return Management Portal | Internal Operations</span>
+        <div className="mx-auto flex max-w-[1360px] flex-col items-center justify-between gap-2 px-4 py-2.5 text-center text-[11px] text-[#64748B] sm:flex-row sm:px-6 sm:text-left">
+          <span>{WATERMARK_TEXT}</span>
+          <span className="inline-flex items-center gap-1.5">
+            <span
+              className={`h-1.5 w-1.5 rounded-full ${
+                health?.ai_mode === "live" ? "bg-[#10B981]" : "bg-[#0095DA]"
+              }`}
+            />
+            <span>{health?.ai_mode === "live" ? "Live Model" : "Policy v2.4"}</span>
+            <span className="text-[#CBD5E1]">|</span>
+            <span>Company X Return Operations</span>
+          </span>
         </div>
       </footer>
     </div>

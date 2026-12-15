@@ -10,9 +10,9 @@
   --brand-sky-muted: #D5EFFB;
   --brand-sky-border: #BAE6FD;
 
-  --bg-canvas: #F8FAFC;
+  --bg-canvas: #F4F5F7;
   --bg-surface: #FFFFFF;
-  --bg-subtle: #F1F5F9;
+  --bg-subtle: #F8FAFC;
   --border-default: #E2E8F0;
   --border-strong: #CBD5E1;
 
@@ -21,14 +21,10 @@
   --text-muted: #64748B;
   --text-inverse: #FFFFFF;
 
-  --status-success-bg: #ECFDF5;
-  --status-success-text: #047857;
-  --status-warning-bg: #FFFBEB;
-  --status-warning-text: #B45309;
-  --status-danger-bg: #FEF2F2;
-  --status-danger-text: #B91C1C;
-  --status-info-bg: #EBF7FD;
-  --status-info-text: #0369A1;
+  --status-success: #10B981;
+  --status-warning: #D97706;
+  --status-danger: #DC2626;
+  --status-info: #0095DA;
 }
 
 * {
@@ -46,4 +42,9 @@ body {
 
 .tabular-nums {
   font-variant-numeric: tabular-nums;
+}
+
+.op-select {
+  padding-right: 0.75rem;
+  cursor: pointer;
 }
