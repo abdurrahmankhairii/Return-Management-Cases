@@ -242,10 +242,7 @@ def seed_initial_cases(db: Session, force: bool = False) -> list[ReturnCase]:
                 event_type="CUSTOMER_NOTIFIED",
                 channel="Customer App Notification",
                 recipient=case.customer_name,
-                summary=(
-                    f"Milestone 1 (Intake Confirmed): Ticket {case.case_code} logged cleanly inside "
-                    f"Return Operations Workbench with active 72 hour SLA tracking."
-                ),
+                summary="Ticket created. 72h SLA timer started.",
                 payload={"milestone": "INTAKE_CONFIRMED", "order_id": case.order_id},
                 created_at=now - timedelta(hours=events_data[0][3]),
             )

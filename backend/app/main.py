@@ -318,7 +318,7 @@ async def create_custom_case(
             event_type="CUSTOMER_NOTIFIED",
             channel="Customer App Notification",
             recipient=new_case.customer_name,
-            summary=f"Milestone 1 (Intake Confirmed): Created {new_case.case_code} and queued for AI Triage.",
+            summary="Ticket created. 72h SLA timer started.",
             payload={"milestone": "INTAKE_CONFIRMED", "order_id": order_id},
             created_at=now,
         )
